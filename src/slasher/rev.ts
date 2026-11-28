@@ -3,13 +3,13 @@ import * as mc from "@minecraft/server";
 
 const REV_MAX = 100;
 
-const REV_REGEN_MAX = 20;
-const REV_REGEN_INTERVAL = 2;
-const REV_REGEN_PAUSE = 15;
+const REV_REGEN_MAX = 40;
+const REV_REGEN_INTERVAL = 1;
+const REV_REGEN_PAUSE = 8;
 
-const REV_LOSS_MIN = 20;
-const REV_LOSS_INTERVAL = 6;
-const REV_LOSS_PAUSE = 80;
+const REV_LOSS_MIN = 40;
+const REV_LOSS_INTERVAL = 8;
+const REV_LOSS_PAUSE = 70;
 
 export class RevState {
 	private _currentRev = 0;
