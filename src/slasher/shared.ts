@@ -17,6 +17,8 @@ export const StateName = {
 	SlamClash: "slamClash",
 	StabWindup: "stabWindup",
 	StabThrust: "stabThrust",
+	SawLoop: "sawLoop",
+	SawFinish: "sawFinish",
 } as const;
 
 export type StateContext = {

@@ -7,6 +7,7 @@ import * as mc from "@minecraft/server";
 import { getRevState } from "./rev";
 import { ActionName, SLASHER_TYPE_ID, StateName } from "./shared";
 import { IdleState } from "./states/idle";
+import { SawFinishState, SawLoopState } from "./states/saw";
 import { SlamClashState, SlamReadyState } from "./states/slam";
 import { SlashState } from "./states/slash";
 import { StabThrustState, StabWindupState } from "./states/stab";
@@ -22,6 +23,8 @@ export class SlasherSession extends ItemSession {
 			[StateName.SlamClash]: SlamClashState,
 			[StateName.StabWindup]: StabWindupState,
 			[StateName.StabThrust]: StabThrustState,
+			[StateName.SawLoop]: SawLoopState,
+			[StateName.SawFinish]: SawFinishState,
 		},
 		StateName.Idle,
 	);
@@ -35,6 +38,10 @@ export class SlasherSession extends ItemSession {
 	stabRotation: mc.Vector2 = { x: 0, y: 0 };
 	stabAlreadyScanned: mc.Entity[] = [];
 	stabPending = false;
+	sawTarget: mc.Entity | null = null;
+	sawTargetLockAt: mc.Vector3 = vec3.ZERO;
+	sawAttackerLockAt: mc.Vector3 = vec3.ZERO;
+	sawLoopSound: mc.SoundInstance | null = null;
 	isUsingItem = false;
 
 	override start() {

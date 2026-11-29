@@ -6,6 +6,7 @@ import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { scanForAttackTargets } from "../scan";
 import { StateName } from "../shared";
+import { isValidSawTarget } from "./saw";
 
 const WINDUP_DURATION = 0.45 * mc.TicksPerSecond;
 const THRUST_DURATION = 0.35 * mc.TicksPerSecond;
@@ -99,12 +100,29 @@ export const StabThrustState: SlasherState = {
 			isValidTarget: (entity) => !s.stabAlreadyScanned.includes(entity),
 		});
 
-		if (targets.length > 0) {
-			s.dimension.playSound("slasher.slasher.thud", getFaceFrontLocation(s.player), {
-				pitch: randomFloat(0.93, 1.07),
-				volume: 1.4,
-			});
+		if (targets.length <= 0) return;
+
+		if (s.isUsingItem) {
+			const sortOrigin = s.player.location;
+			targets.sort(
+				(a, b) =>
+					vec3.distanceSq(a.location, sortOrigin) -
+					vec3.distanceSq(b.location, sortOrigin),
+			);
+
+			const sawTarget = targets.find(isValidSawTarget);
+			if (sawTarget) {
+				s.sawTarget = sawTarget;
+				return StateName.SawLoop;
+			}
+
+			return;
 		}
+
+		s.dimension.playSound("slasher.slasher.thud", getFaceFrontLocation(s.player), {
+			pitch: randomFloat(0.93, 1.07),
+			volume: 1.4,
+		});
 
 		for (const target of targets) {
 			s.stabAlreadyScanned.push(target);
