@@ -1,4 +1,3 @@
-import type { SlasherSession } from "../session";
 import type { SlasherState } from "../shared";
 import { calculateReducedDamage } from "@/lib/damage";
 import { applyCameraShake, getFaceFrontLocation } from "@/lib/misc";
@@ -42,8 +41,10 @@ export const StabThrustState: SlasherState = {
 	name: StateName.StabThrust,
 
 	onEnter({ s }) {
-		s.stabAlreadyScanned = [];
-		s.stabRotation = s.player.getRotation();
+		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
+			pitch: randomFloat(0.88, 0.98),
+			volume: 1.5,
+		});
 
 		s.player.startItemCooldown("slasher_stab_thrust", 2);
 
@@ -53,11 +54,6 @@ export const StabThrustState: SlasherState = {
 		const powerLunge =
 			!s.player.isOnGround && moveVec.y > 0.4 && s.revState.consumeRev(LUNGE_REV_COMSUMPTION);
 
-		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
-			pitch: randomFloat(0.88, 0.98),
-			volume: 1.5,
-		});
-
 		const viewDir = s.player.getViewDirection();
 		const force = vec3.create();
 		force.z = powerLunge ? 1.44 : 0.4;
@@ -65,7 +61,7 @@ export const StabThrustState: SlasherState = {
 		vec3.setDirection(force, force, viewDir);
 
 		const yVel = s.player.getVelocity().y;
-		if (!s.player.isGliding && yVel < 0) {
+		if (powerLunge && !s.player.isGliding && yVel < 0) {
 			s.player.applyImpulse({ x: 0, y: -yVel, z: 0 });
 		}
 
@@ -73,7 +69,8 @@ export const StabThrustState: SlasherState = {
 
 		if (powerLunge) s.player.startItemCooldown("slasher_stab_power_lunge", 5);
 
-		attack(s);
+		s.stabAlreadyScanned = [];
+		s.stabRotation = s.player.getRotation();
 	},
 
 	onExit({ s }) {
@@ -89,35 +86,31 @@ export const StabThrustState: SlasherState = {
 
 		if (s.fsm.currentTick > ATTACK_WINDOW) return;
 
-		attack(s);
+		const targets = scanForAttackTargets(s.player, {
+			maxDistance: 8,
+			sphereOffsets: scanSphereOffsets,
+			sphereSize,
+			rotation: s.stabRotation,
+			isValidTarget: (entity) => !s.stabAlreadyScanned.includes(entity),
+		});
+
+		if (targets.length > 0) {
+			s.dimension.playSound("slasher.slasher.thud", getFaceFrontLocation(s.player), {
+				pitch: randomFloat(0.93, 1.07),
+				volume: 1.4,
+			});
+		}
+
+		for (const target of targets) {
+			s.stabAlreadyScanned.push(target);
+
+			try {
+				const damage = calculateReducedDamage(target, ATTACK_DAMAGE);
+				target.applyDamage(damage, {
+					cause: mc.EntityDamageCause.override,
+					damagingEntity: s.player,
+				});
+			} catch {}
+		}
 	},
 };
-
-function attack(s: SlasherSession) {
-	const targets = scanForAttackTargets(s.player, {
-		maxDistance: 8,
-		sphereOffsets: scanSphereOffsets,
-		sphereSize,
-		rotation: s.stabRotation,
-		isValidTarget: (entity) => !s.stabAlreadyScanned.includes(entity),
-	});
-
-	if (targets.length > 0) {
-		s.dimension.playSound("slasher.slasher.thud", getFaceFrontLocation(s.player), {
-			pitch: randomFloat(0.93, 1.07),
-			volume: 1.4,
-		});
-	}
-
-	for (const target of targets) {
-		s.stabAlreadyScanned.push(target);
-
-		try {
-			const damage = calculateReducedDamage(target, ATTACK_DAMAGE);
-			target.applyDamage(damage, {
-				cause: mc.EntityDamageCause.override,
-				damagingEntity: s.player,
-			});
-		} catch {}
-	}
-}
