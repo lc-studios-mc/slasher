@@ -115,6 +115,17 @@ export const SawFinishState: SlasherState = {
 	},
 
 	onTick({ s }) {
+		if (s.fsm.currentTick === 0) {
+			applyCameraShake(s.player, 0.11, 0.12, "rotational");
+
+			const viewDir = s.player.getViewDirection();
+			const force = vec3.create();
+			vec3.set(force, 0, 0.03, 0.5);
+			vec3.setDirection(force, force, viewDir);
+
+			s.player.applyImpulse(force);
+		}
+
 		if (s.fsm.currentTick >= 8) return StateName.Idle;
 	},
 };
