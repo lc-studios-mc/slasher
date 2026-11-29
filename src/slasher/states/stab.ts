@@ -102,6 +102,11 @@ export const StabThrustState: SlasherState = {
 
 		if (targets.length <= 0) return;
 
+		s.dimension.playSound("slasher.slasher.thud", getFaceFrontLocation(s.player), {
+			pitch: randomFloat(0.93, 1.07),
+			volume: 1.4,
+		});
+
 		if (s.isUsingItem) {
 			const sortOrigin = s.player.location;
 			targets.sort(
@@ -118,11 +123,6 @@ export const StabThrustState: SlasherState = {
 
 			return;
 		}
-
-		s.dimension.playSound("slasher.slasher.thud", getFaceFrontLocation(s.player), {
-			pitch: randomFloat(0.93, 1.07),
-			volume: 1.4,
-		});
 
 		for (const target of targets) {
 			s.stabAlreadyScanned.push(target);

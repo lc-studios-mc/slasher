@@ -1,5 +1,10 @@
 import type { SlasherState } from "../shared";
-import { applyCameraShake, getFaceFrontLocation } from "@/lib/misc";
+import {
+	applyCameraShake,
+	getClosestPointOnAABB,
+	getFaceFrontLocation,
+	getLookAtRotation,
+} from "@/lib/misc";
 import { randomFloat } from "@/lib/number";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
@@ -19,14 +24,19 @@ export const SawLoopState: SlasherState = {
 		const target = s.sawTarget;
 		if (!target || !isValidSawTarget(target)) return StateName.SawFinish;
 
-		s.dimension.playSound("slasher.slasher.thud", getFaceFrontLocation(s.player), {
-			volume: 0.7,
-		});
-
-		s.player.startItemCooldown("slasher_saw_loop", 2);
+		s.player.startItemCooldown("slasher_saw_start", 2);
 
 		s.sawTargetLockAt = target.location;
-		s.sawAttackerLockAt = s.player.location;
+		s.sawTargetRotation = target.getRotation();
+
+		const attackerLockAt = vec3.create();
+		const dirToAttacker = vec3.subtract(vec3.create(), s.player.location, target.location);
+		vec3.normalize(dirToAttacker, dirToAttacker);
+		vec3.add(attackerLockAt, target.location, dirToAttacker);
+		s.sawAttackerLockAt = attackerLockAt;
+
+		s.sawAttackerRotation =
+			getLookAtRotation(s.player.getHeadLocation(), target.getAABB().center) ?? vec3.ZERO;
 	},
 
 	onExit({ s }) {
@@ -70,8 +80,8 @@ export const SawLoopState: SlasherState = {
 
 		let damaged = false;
 		try {
-			s.player.teleport(s.sawAttackerLockAt, { facingLocation: target.location });
-			target.teleport(s.sawTargetLockAt, { facingLocation: s.player.location });
+			target.teleport(s.sawTargetLockAt, { rotation: s.sawTargetRotation });
+			s.player.teleport(s.sawAttackerLockAt, { rotation: s.sawAttackerRotation });
 
 			const damage = isTargetPlayer ? 0.5 : 1.25;
 			damaged = target.applyDamage(damage, {
@@ -88,6 +98,11 @@ export const SawFinishState: SlasherState = {
 	name: StateName.SawFinish,
 
 	onEnter({ s }) {
+		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
+			pitch: randomFloat(0.88, 0.98),
+			volume: 1.5,
+		});
+
 		s.dimension.playSound("slasher.slasher.saw.finish", getFaceFrontLocation(s.player), {
 			volume: 1.4,
 			pitch: randomFloat(0.95, 1.05),
@@ -97,6 +112,6 @@ export const SawFinishState: SlasherState = {
 	},
 
 	onTick({ s }) {
-		if (s.fsm.currentTick >= 10) return StateName.Idle;
+		if (s.fsm.currentTick >= 8) return StateName.Idle;
 	},
 };

@@ -40,7 +40,9 @@ export class SlasherSession extends ItemSession {
 	stabPending = false;
 	sawTarget: mc.Entity | null = null;
 	sawTargetLockAt: mc.Vector3 = vec3.ZERO;
+	sawTargetRotation: mc.Vector2 = vec3.ZERO;
 	sawAttackerLockAt: mc.Vector3 = vec3.ZERO;
+	sawAttackerRotation: mc.Vector2 = vec3.ZERO;
 	sawLoopSound: mc.SoundInstance | null = null;
 	isUsingItem = false;
 
