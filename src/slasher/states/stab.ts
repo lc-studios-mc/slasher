@@ -71,6 +71,8 @@ export const StabThrustState: SlasherState = {
 
 		s.player.applyImpulse(force);
 
+		if (powerful) s.player.startItemCooldown("slasher_invincible", 4);
+
 		attack(s);
 	},
 
