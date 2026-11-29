@@ -76,12 +76,13 @@ export const SawLoopState: SlasherState = {
 			applyCameraShake(s.player, 0.08, 0.15, "rotational");
 		}
 
+		const damage = s.fsm.currentTick >= 30 ? 1.25 : s.fsm.currentTick >= 15 ? 1 : 0.75;
+
 		let damaged = false;
 		try {
 			target.teleport(s.sawTargetLockAt, { rotation: s.sawTargetRotation });
 			s.player.teleport(s.sawAttackerLockAt, { rotation: s.sawAttackerRotation });
 
-			const damage = 1.25;
 			damaged = target.applyDamage(damage, {
 				cause: mc.EntityDamageCause.override,
 				damagingEntity: s.player,
