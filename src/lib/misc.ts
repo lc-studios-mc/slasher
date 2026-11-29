@@ -2,10 +2,13 @@ import * as mc from "@minecraft/server";
 import { clamp } from "./number";
 import * as vec3 from "./vec3";
 
+const viewDir = vec3.create();
 const faceFrontLoc = vec3.create();
 
-export function getFaceFrontLocation(entity: mc.Entity): mc.Vector3 {
-	return vec3.add(faceFrontLoc, entity.getHeadLocation(), entity.getViewDirection());
+export function getFaceFrontLocation(entity: mc.Entity, scale = 0.2): mc.Vector3 {
+	vec3.copy(viewDir, entity.getViewDirection());
+	vec3.multiplyScalar(viewDir, viewDir, scale);
+	return vec3.add(faceFrontLoc, entity.getHeadLocation(), viewDir);
 }
 
 export function applyCameraShake(
