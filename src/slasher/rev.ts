@@ -3,11 +3,11 @@ import * as mc from "@minecraft/server";
 
 const REV_MAX = 150;
 
-const REV_REGEN_MAX = 40;
-const REV_REGEN_INTERVAL = 1;
-const REV_REGEN_PAUSE = 8;
+const REV_REGEN_MAX = 30;
+const REV_REGEN_INTERVAL = 0;
+const REV_REGEN_PAUSE = 10;
 
-const REV_LOSS_MIN = 40;
+const REV_LOSS_MIN = 30;
 const REV_LOSS_INTERVAL = 8;
 const REV_LOSS_PAUSE = 70;
 
