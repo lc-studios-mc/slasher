@@ -46,3 +46,21 @@ export function getClosestPointOnAABB(location: mc.Vector3, aabb: mc.AABB): mc.V
 		z: clamp(location.z, c.z - e.z, c.z + e.z),
 	};
 }
+
+const toTarget = vec3.create();
+
+export function getLookAtRotation(from: mc.Vector3, to: mc.Vector3): mc.Vector2 | undefined {
+	vec3.subtract(toTarget, to, from);
+	const horizontal = Math.hypot(toTarget.x, toTarget.z);
+	if (horizontal === 0 && toTarget.y === 0) return undefined;
+
+	const RAD_TO_DEG = 180 / Math.PI;
+	return {
+		x: -Math.atan2(toTarget.y, horizontal) * RAD_TO_DEG, // pitch: positive looks down
+		y: Math.atan2(-toTarget.x, toTarget.z) * RAD_TO_DEG, // yaw: 0 faces +Z, positive turns towards -X
+	};
+}
+
+export function getRotationToAABB(from: mc.Vector3, aabb: mc.AABB): mc.Vector2 | undefined {
+	return getLookAtRotation(from, getClosestPointOnAABB(from, aabb));
+}
