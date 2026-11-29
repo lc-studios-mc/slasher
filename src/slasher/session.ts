@@ -35,6 +35,7 @@ export class SlasherSession extends ItemSession {
 	stabRotation: mc.Vector2 = { x: 0, y: 0 };
 	stabAlreadyScanned: mc.Entity[] = [];
 	stabPending = false;
+	isUsingItem = false;
 
 	override start() {
 		this.fsm.start({ s: this });
@@ -71,6 +72,8 @@ export class SlasherSession extends ItemSession {
 	}
 
 	override onStartUse(_ev: mc.ItemStartUseAfterEvent) {
+		this.isUsingItem = true;
+
 		if (this.fsm.currentState === IdleState) {
 			this.fsm.changeState(StateName.StabWindup, { s: this });
 		} else {
@@ -79,6 +82,7 @@ export class SlasherSession extends ItemSession {
 	}
 
 	override onStopUse(_ev: mc.ItemStopUseAfterEvent) {
+		this.isUsingItem = false;
 		this.stabPending = false;
 	}
 
