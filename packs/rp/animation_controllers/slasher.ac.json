@@ -72,9 +72,26 @@
 					"transitions": [
 						{ "pick": "v.cd_reset" },
 						{ "idle": "q.state_time >= 0.42" },
-						{ "stab.windup": "v.cd_stab_windup" }
+						{ "stab.windup": "v.cd_stab_windup" },
+						{ "saw.loop": "v.cd_saw_start" }
 					],
 					"blend_transition": 0.13
+				},
+
+				"saw.loop": {
+					"animations": ["fp.saw.loop"],
+					"transitions": [{ "pick": "v.cd_reset" }, { "saw.finish": "v.cd_saw_finish" }],
+					"blend_transition": 0.1
+				},
+
+				"saw.finish": {
+					"animations": ["fp.saw.finish"],
+					"transitions": [
+						{ "pick": "v.cd_reset" },
+						{ "idle": "q.all_animations_finished" },
+						{ "stab.windup": "v.cd_stab_windup" }
+					],
+					"blend_transition": 0.14
 				}
 			}
 		}
