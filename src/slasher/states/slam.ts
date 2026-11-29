@@ -130,7 +130,7 @@ function performClash(s: SlasherSession) {
 			} catch {}
 		}
 
-		const baseDamage = powerful ? 6 + heightDiff * 1.1 : 4;
+		const baseDamage = powerful ? 10 + Math.floor(heightDiff * 1.15) : 5;
 		const damage = isCloseOrGrounded ? baseDamage : baseDamage / 1.5;
 
 		let damaged = false;
