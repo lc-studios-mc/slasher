@@ -1,7 +1,7 @@
 import { clamp } from "@/lib/number";
 import * as mc from "@minecraft/server";
 
-const REV_MAX = 100;
+const REV_MAX = 150;
 
 const REV_REGEN_MAX = 40;
 const REV_REGEN_INTERVAL = 1;
