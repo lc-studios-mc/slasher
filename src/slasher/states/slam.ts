@@ -142,7 +142,7 @@ function performClash(s: SlasherSession) {
 			});
 
 			if (damaged && powerful) {
-				target.addEffect("slowness", 22, { amplifier: 1 });
+				target.addEffect("slowness", 35, { amplifier: 1 });
 			}
 		} catch {}
 	}
