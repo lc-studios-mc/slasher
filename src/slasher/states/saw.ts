@@ -12,6 +12,7 @@ import { StateName } from "../shared";
 
 export function isValidSawTarget(entity: mc.Entity): boolean {
 	if (!entity.isValid) return false;
+	if (entity instanceof mc.Player) return false;
 
 	const health = entity.getComponent(mc.EntityComponentTypes.Health);
 	return health !== undefined && health.currentValue > 0;
@@ -55,9 +56,6 @@ export const SawLoopState: SlasherState = {
 		const target = s.sawTarget;
 		if (!target || !isValidSawTarget(target)) return StateName.SawFinish;
 
-		const isTargetPlayer = target instanceof mc.Player;
-		if (isTargetPlayer && s.fsm.currentTick >= 20) return StateName.SawFinish;
-
 		if (s.fsm.currentTick % 8 === 0) {
 			s.sawLoopSound = s.dimension.playSound(
 				"slasher.slasher.saw.loop",
@@ -83,7 +81,7 @@ export const SawLoopState: SlasherState = {
 			target.teleport(s.sawTargetLockAt, { rotation: s.sawTargetRotation });
 			s.player.teleport(s.sawAttackerLockAt, { rotation: s.sawAttackerRotation });
 
-			const damage = isTargetPlayer ? 0.5 : 1.25;
+			const damage = 1.25;
 			damaged = target.applyDamage(damage, {
 				cause: mc.EntityDamageCause.override,
 				damagingEntity: s.player,
