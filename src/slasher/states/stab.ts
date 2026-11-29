@@ -24,6 +24,8 @@ export const StabWindupState: SlasherState = {
 	name: StateName.StabWindup,
 
 	onEnter({ s }) {
+		s.stabPending = false;
+
 		s.player.startItemCooldown("slasher_stab_windup", 2);
 
 		s.dimension.playSound("slasher.slasher.stab.windup", getFaceFrontLocation(s.player), {
@@ -78,7 +80,10 @@ export const StabThrustState: SlasherState = {
 	},
 
 	onTick({ s }) {
-		if (s.fsm.currentTick >= THRUST_DURATION) return StateName.Idle;
+		if (s.fsm.currentTick >= THRUST_DURATION) {
+			if (s.stabPending) return StateName.StabWindup;
+			else return StateName.Idle;
+		}
 
 		if (s.fsm.currentTick < 3) {
 			s.stabRotation = s.player.getRotation();
