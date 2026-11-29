@@ -18,7 +18,7 @@ export const SlamReadyState: SlasherState = {
 		});
 
 		s.player.startItemCooldown("slasher_slam_ready", 2);
-		s.player.startItemCooldown("slasher_invincible", 2);
+		s.player.startItemCooldown("slasher_slam_fall", 2);
 
 		s.player.playAnimation("animation.slasher.slasher.player.slam.ready");
 

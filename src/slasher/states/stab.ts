@@ -50,7 +50,7 @@ export const StabThrustState: SlasherState = {
 		applyCameraShake(s.player, 0.07, 0.17, "rotational");
 
 		const moveVec = s.player.inputInfo.getMovementVector();
-		const powerful =
+		const powerLunge =
 			!s.player.isOnGround && moveVec.y > 0.4 && s.revState.consumeRev(LUNGE_REV_COMSUMPTION);
 
 		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
@@ -60,7 +60,7 @@ export const StabThrustState: SlasherState = {
 
 		const viewDir = s.player.getViewDirection();
 		const force = vec3.create();
-		force.z = powerful ? 1.44 : 0.4;
+		force.z = powerLunge ? 1.44 : 0.4;
 		force.y = 0.05;
 		vec3.setDirection(force, force, viewDir);
 
@@ -71,7 +71,7 @@ export const StabThrustState: SlasherState = {
 
 		s.player.applyImpulse(force);
 
-		if (powerful) s.player.startItemCooldown("slasher_invincible", 4);
+		if (powerLunge) s.player.startItemCooldown("slasher_stab_power_lunge", 5);
 
 		attack(s);
 	},

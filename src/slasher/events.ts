@@ -1,11 +1,27 @@
 import * as mc from "@minecraft/server";
 
-// handle invincible ticks
+// handle fall damage during slam
 mc.world.beforeEvents.entityHurt.subscribe(
 	(ev) => {
 		if (!(ev.hurtEntity instanceof mc.Player)) return;
 		if (ev.damageSource.cause !== mc.EntityDamageCause.fall) return;
-		if (!ev.hurtEntity.getItemCooldown("slasher_invincible")) return;
+		if (!ev.hurtEntity.getItemCooldown("slasher_slam_fall")) return;
+
+		ev.cancel = true;
+		mc.system.run(() => ev.hurtEntity.applyImpulse({ x: 0, y: -0.5, z: 0 }));
+	},
+	{ entityFilter: { type: "minecraft:player" } },
+);
+
+// handle incoming damage during stab power lunge
+mc.world.beforeEvents.entityHurt.subscribe(
+	(ev) => {
+		if (!(ev.hurtEntity instanceof mc.Player)) return;
+		if (!ev.hurtEntity.getItemCooldown("slasher_stab_power_lunge")) return;
+
+		const attacker = ev.damageSource.damagingEntity;
+		if (!attacker) return;
+		if (attacker instanceof mc.Player) return; // take player attack for fairness
 
 		ev.cancel = true;
 	},
