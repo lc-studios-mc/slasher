@@ -58,6 +58,8 @@ export const SawLoopState: SlasherState = {
 		const target = s.sawTarget;
 		if (!target || !isValidSawTarget(target)) return StateName.SawFinish;
 
+		s.player.startItemCooldown("slasher_saw_damage", 5);
+
 		if (s.fsm.currentTick % 8 === 0) {
 			s.sawLoopSound = s.dimension.playSound(
 				"slasher.slasher.saw.loop",
@@ -97,7 +99,7 @@ export const SawLoopState: SlasherState = {
 				damagingEntity: s.player,
 			});
 
-			target.addEffect("weakness", 3, { amplifier: 255, showParticles: false });
+			target.addEffect("weakness", 5, { amplifier: 255, showParticles: false });
 		} catch {}
 
 		if (!damaged || !isValidSawTarget(target)) return StateName.SawFinish;
