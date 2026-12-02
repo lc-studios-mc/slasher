@@ -33,6 +33,8 @@ export const StabWindupState: SlasherState = {
 			pitch: randomFloat(0.95, 1.05),
 			volume: 1.5,
 		});
+
+		s.player.playAnimation("animation.slasher.slasher.player.stab.windup");
 	},
 
 	onTick({ s }) {
@@ -50,6 +52,8 @@ export const StabThrustState: SlasherState = {
 		});
 
 		s.player.startItemCooldown("slasher_stab_thrust", 2);
+
+		s.player.playAnimation("animation.slasher.slasher.player.stab.thrust");
 
 		applyCameraShake(s.player, 0.07, 0.17, "rotational");
 
