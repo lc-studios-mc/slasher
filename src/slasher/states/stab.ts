@@ -107,6 +107,20 @@ export const StabThrustState: SlasherState = {
 			volume: 1.4,
 		});
 
+		applyCameraShake(s.player, 0.09, 0.11, "rotational");
+
+		for (const target of targets) {
+			s.stabAlreadyScanned.push(target);
+
+			try {
+				const damage = calculateReducedDamage(target, ATTACK_DAMAGE);
+				target.applyDamage(damage, {
+					cause: mc.EntityDamageCause.override,
+					damagingEntity: s.player,
+				});
+			} catch {}
+		}
+
 		if (s.isUsingItem) {
 			const sortOrigin = s.player.location;
 			targets.sort(
@@ -122,18 +136,6 @@ export const StabThrustState: SlasherState = {
 			}
 
 			return;
-		}
-
-		for (const target of targets) {
-			s.stabAlreadyScanned.push(target);
-
-			try {
-				const damage = calculateReducedDamage(target, ATTACK_DAMAGE);
-				target.applyDamage(damage, {
-					cause: mc.EntityDamageCause.override,
-					damagingEntity: s.player,
-				});
-			} catch {}
 		}
 	},
 };
