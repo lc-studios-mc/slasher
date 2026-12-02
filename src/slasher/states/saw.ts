@@ -78,7 +78,14 @@ export const SawLoopState: SlasherState = {
 			applyCameraShake(s.player, 0.08, 0.15, "rotational");
 		}
 
-		const damage = s.fsm.currentTick >= 30 ? 1.25 : s.fsm.currentTick >= 15 ? 1 : 0.75;
+		const damage =
+			s.fsm.currentTick >= 60
+				? 2
+				: s.fsm.currentTick >= 40
+					? 1.5
+					: s.fsm.currentTick >= 20
+						? 1.25
+						: 1;
 
 		let damaged = false;
 		try {
