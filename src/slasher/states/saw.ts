@@ -29,6 +29,8 @@ export const SawLoopState: SlasherState = {
 
 		s.player.startItemCooldown("slasher_saw_start", 2);
 
+		s.player.playAnimation("animation.slasher.slasher.player.saw.loop");
+
 		s.sawTargetLockAt = target.location;
 		s.sawTargetRotation = target.getRotation();
 
@@ -69,6 +71,8 @@ export const SawLoopState: SlasherState = {
 					pitch: randomFloat(1, 1.01),
 				},
 			);
+
+			s.player.playAnimation("animation.slasher.slasher.player.saw.loop");
 		}
 
 		if (s.fsm.currentTick % 2 === 0) {
@@ -121,6 +125,8 @@ export const SawFinishState: SlasherState = {
 		});
 
 		s.player.startItemCooldown("slasher_saw_finish", 2);
+
+		s.player.playAnimation("animation.slasher.slasher.player.saw.finish");
 	},
 
 	onTick({ s }) {
