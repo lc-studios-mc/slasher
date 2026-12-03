@@ -10,7 +10,12 @@
 			"properties": {
 				"slasher:visible": {
 					"type": "bool",
-					"default": true,
+					"default": false,
+					"client_sync": true
+				},
+				"slasher:flip": {
+					"type": "bool",
+					"default": false,
 					"client_sync": true
 				},
 				"slasher:rot_x": {

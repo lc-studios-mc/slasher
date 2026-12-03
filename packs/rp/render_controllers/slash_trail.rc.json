@@ -12,7 +12,9 @@
 				],
 				"scale": [1.0, "1.0 / v.frame_count"]
 			},
-			"part_visibility": [{ "*": "v.uv_anim_time * v.frames_per_second < v.frame_count" }]
+			"part_visibility": [
+				{ "*": "v.visible && v.uv_anim_time * v.frames_per_second < v.frame_count" }
+			]
 		}
 	}
 }
