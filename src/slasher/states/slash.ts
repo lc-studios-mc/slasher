@@ -4,6 +4,7 @@ import type { SlasherState } from "../shared";
 import { calculateReducedDamage } from "@/lib/damage";
 import { applyCameraShake, getFaceFrontLocation } from "@/lib/misc";
 import { randomFloat } from "@/lib/number";
+import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { scanForAttackTargets } from "../scan";
 import { StateName } from "../shared";
@@ -30,10 +31,12 @@ export const SlashState: SlasherState = {
 			s.player.startItemCooldown("slasher_slash_2", 2);
 			s.player.startItemCooldown("slasher_slash_alt", 0);
 			s.player.playAnimation("animation.slasher.slasher.player.slash.2");
+			mc.system.runTimeout(() => spawnSlashTrail(s, true), 1);
 		} else {
 			s.player.startItemCooldown("slasher_slash_1", 2);
 			s.player.startItemCooldown("slasher_slash_alt", 40);
 			s.player.playAnimation("animation.slasher.slasher.player.slash.1");
+			mc.system.runTimeout(() => spawnSlashTrail(s), 1);
 		}
 
 		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
@@ -93,4 +96,25 @@ function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 			s.revState.addRev(REV_GAIN_ON_HIT);
 		}
 	}
+}
+
+const slashTrailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.25, z: 1.4 }];
+
+const slashTrailOffsetResolved: mc.Vector3[] = [];
+
+function spawnSlashTrail(s: SlasherSession, flip = false) {
+	const rot = s.player.getRotation();
+
+	vec3.resolveLocalOffsets(
+		slashTrailOffsetResolved,
+		s.player.getHeadLocation(),
+		rot,
+		slashTrailOffsetLocal,
+	);
+
+	const trail = s.dimension.spawnEntity("slasher:slash_trail", slashTrailOffsetResolved[0]!);
+	trail.setProperty("slasher:flip", flip);
+	trail.setProperty("slasher:rot_x", rot.x);
+	trail.setProperty("slasher:rot_y", rot.y);
+	mc.system.run(() => trail.setProperty("slasher:visible", true));
 }
