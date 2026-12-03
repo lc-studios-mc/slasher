@@ -2,7 +2,12 @@ import { getClosestPointOnAABB, isCreativeOrSpectator, sphereIntersectsAABB } fr
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 
-const excludeTypes = ["minecraft:item", "minecraft:xp_orb"];
+const excludeTypes = [
+	"minecraft:item",
+	"minecraft:xp_orb",
+	"slasher:slash_trail",
+	"slasher:slam_impact",
+];
 const resolvedSphereOffsets: mc.Vector3[] = [];
 const rayDir = vec3.create();
 
