@@ -20,7 +20,7 @@
 				"animate": ["rotation", { "flip": "v.flip" }],
 				"initialize": [
 					"v.frame_count = 5;",
-					"v.frames_per_second = 30;",
+					"v.frames_per_second = 40;",
 					"v.uv_anim_time = 0;"
 				],
 				"pre_animation": [
