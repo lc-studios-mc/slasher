@@ -106,7 +106,7 @@ export const StabThrustState: SlasherState = {
 
 		if (targets.length <= 0) return;
 
-		s.dimension.spawnParticle("slasher:flash_particle", getFaceFrontLocation(s.player, 1));
+		s.dimension.spawnParticle("slasher:flash_particle", getFaceFrontLocation(s.player, 1.3));
 
 		s.dimension.playSound("slasher.slasher.thud", getFaceFrontLocation(s.player), {
 			pitch: randomFloat(0.93, 1.07),

@@ -23,7 +23,7 @@
 				"rotation": "math.random(-180,180)"
 			},
 			"minecraft:particle_appearance_billboard": {
-				"size": [0.2, 0.2],
+				"size": [0.14, 0.14],
 				"facing_camera_mode": "rotate_xyz",
 				"uv": {
 					"texture_width": 8,
