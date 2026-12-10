@@ -81,6 +81,8 @@ export const SawLoopState: SlasherState = {
 				pitch: 1.05,
 			});
 
+			s.dimension.spawnParticle("slasher:saw_burst_emitter", target.getAABB().center);
+
 			applyCameraShake(s.player, 0.08, 0.15, "rotational");
 		}
 
