@@ -9,7 +9,7 @@
 		},
 		"components": {
 			"slasher:slasher": {},
-			"minecraft:icon": "stick",
+			"minecraft:icon": "slasher:slasher",
 			"minecraft:display_name": {
 				"value": "item.slasher:slasher"
 			},
