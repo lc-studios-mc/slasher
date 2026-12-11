@@ -25,8 +25,6 @@ export const SawLoopState: SlasherState = {
 		const target = s.sawTarget;
 		if (!target || !isValidSawTarget(target)) return StateName.SawFinish;
 
-		target.addEffect("weakness", 3, { amplifier: 255, showParticles: false });
-
 		s.player.startItemCooldown("slasher_saw_start", 2);
 
 		s.player.playAnimation("animation.slasher.slasher.player.saw.loop");
@@ -104,8 +102,6 @@ export const SawLoopState: SlasherState = {
 				cause: mc.EntityDamageCause.override,
 				damagingEntity: s.player,
 			});
-
-			target.addEffect("weakness", 5, { amplifier: 255, showParticles: false });
 		} catch {}
 
 		if (!damaged || !isValidSawTarget(target)) return StateName.SawFinish;

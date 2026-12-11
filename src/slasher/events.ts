@@ -28,15 +28,11 @@ mc.world.beforeEvents.entityHurt.subscribe(
 	{ entityFilter: { type: "minecraft:player" } },
 );
 
-// handle incoming damage during saw
+// cancel incoming damage during saw
 mc.world.beforeEvents.entityHurt.subscribe(
 	(ev) => {
 		if (!(ev.hurtEntity instanceof mc.Player)) return;
 		if (!ev.hurtEntity.getItemCooldown("slasher_saw_damage")) return;
-
-		const attacker = ev.damageSource.damagingEntity;
-		if (!attacker) return;
-		if (!attacker.getEffect("weakness")) return;
 
 		ev.cancel = true;
 	},
