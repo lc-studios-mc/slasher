@@ -19,6 +19,11 @@ mc.world.beforeEvents.entityHurt.subscribe(
 		if (!(ev.hurtEntity instanceof mc.Player)) return;
 		if (!ev.hurtEntity.getItemCooldown("slasher_stab_power_lunge")) return;
 
+		if (ev.damageSource.cause === mc.EntityDamageCause.fall) {
+			ev.cancel = true;
+			return;
+		}
+
 		const attacker = ev.damageSource.damagingEntity;
 		if (!attacker) return;
 		if (attacker instanceof mc.Player) return; // take player attack for fairness
