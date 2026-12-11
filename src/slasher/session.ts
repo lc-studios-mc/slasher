@@ -57,7 +57,7 @@ export class SlasherSession extends ItemSession {
 
 		this.fsm.tick({ s: this });
 
-		this.player.onScreenDisplay.setActionBar(`§e§l${this.revState.currentRev}`);
+		this.player.onScreenDisplay.setActionBar(`§6POWER: §l${this.revState.currentRev}`);
 	}
 
 	override onSwing(ev: mc.PlayerSwingStartAfterEvent) {
