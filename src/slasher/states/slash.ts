@@ -98,7 +98,7 @@ function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 	}
 }
 
-const slashTrailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.25, z: 1.4 }];
+const slashTrailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.15, z: 1.4 }];
 
 const slashTrailOffsetResolved: mc.Vector3[] = [];
 
